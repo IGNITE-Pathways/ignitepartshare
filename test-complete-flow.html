@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Flow Test - IGNITE Part Share</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        .warning { background-color: #fff3cd; color: #856404; }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-success { background-color: #28a745; color: white; }
+        .btn-warning { background-color: #ffc107; color: black; }
+        .btn-danger { background-color: #dc3545; color: white; }
+        .flow-step {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .step-complete { border-left-color: #28a745; }
+        .step-pending { border-left-color: #ffc107; }
+        .step-error { border-left-color: #dc3545; }
+    </style>
+</head>
+<body>
+    <h1>Complete Authentication Flow Test</h1>
+    
+    <div id="status"></div>
+    
+    <div class="test-section">
+        <h2>Step 1: Firebase Connection</h2>
+        <div id="firebase-status" class="flow-step step-pending">
+            <strong>Firebase SDK:</strong> Checking...
+        </div>
+        <div id="auth-status" class="flow-step step-pending">
+            <strong>Authentication Service:</strong> Checking...
+        </div>
+        <div id="firestore-status" class="flow-step step-pending">
+            <strong>Firestore Database:</strong> Checking...
+        </div>
+        <div id="storage-status" class="flow-step step-pending">
+            <strong>Firebase Storage:</strong> Checking...
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 2: Authentication Flow</h2>
+        <div id="auth-flow-status" class="flow-step step-pending">
+            <strong>Current Status:</strong> <span id="current-auth-status">Checking...</span>
+        </div>
+        <div id="user-info" style="display: none;">
+            <p><strong>User Email:</strong> <span id="user-email"></span></p>
+            <p><strong>User ID:</strong> <span id="user-id"></span></p>
+            <p><strong>FIRST Verified:</strong> <span id="first-verified"></span></p>
+        </div>
+        <button class="btn-primary" onclick="testLogin()">Test Login</button>
+        <button class="btn-warning" onclick="testLogout()">Test Logout</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 3: Profile Management</h2>
+        <div id="profile-status" class="flow-step step-pending">
+            <strong>Profile Access:</strong> Checking...
+        </div>
+        <button class="btn-success" onclick="testProfileAccess()">Test Profile Access</button>
+        <button class="btn-primary" onclick="testTeamCreation()">Test Team Creation</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 4: FIRST Verification</h2>
+        <div id="verification-status" class="flow-step step-pending">
+            <strong>Verification Status:</strong> Checking...
+        </div>
+        <button class="btn-primary" onclick="testVerification()">Test Verification</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Step 5: Protected Features</h2>
+        <div id="protected-features-status" class="flow-step step-pending">
+            <strong>Protected Features Access:</strong> Checking...
+        </div>
+        <button class="btn-success" onclick="testProtectedFeatures()">Test Protected Features</button>
+    </div>
+    
+    <div id="results"></div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-storage-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+    
+    <!-- Auth Script -->
+    <script src="auth.js"></script>
+    
+    <script>
+        let testResults = [];
+        
+        function showStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+        
+        function addResult(message, type = 'info') {
+            const resultsDiv = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.textContent = message;
+            resultsDiv.appendChild(div);
+            testResults.push({ message, type });
+        }
+        
+        function updateStepStatus(stepId, status, message) {
+            const step = document.getElementById(stepId);
+            step.className = `flow-step step-${status}`;
+            step.innerHTML = `<strong>${step.querySelector('strong').textContent}</strong> ${message}`;
+        }
+        
+        // Test Firebase connection
+        window.addEventListener('load', function() {
+            testFirebaseConnection();
+        });
+        
+        async function testFirebaseConnection() {
+            try {
+                // Test Firebase SDK
+                if (typeof firebase !== 'undefined') {
+                    updateStepStatus('firebase-status', 'complete', '✅ Loaded successfully');
+                } else {
+                    updateStepStatus('firebase-status', 'error', '❌ Not loaded');
+                    return;
+                }
+                
+                // Test Auth
+                if (auth) {
+                    updateStepStatus('auth-status', 'complete', '✅ Initialized');
+                } else {
+                    updateStepStatus('auth-status', 'error', '❌ Not initialized');
+                }
+                
+                // Test Firestore
+                if (db) {
+                    updateStepStatus('firestore-status', 'complete', '✅ Initialized');
+                } else {
+                    updateStepStatus('firestore-status', 'error', '❌ Not initialized');
+                }
+                
+                // Test Storage
+                if (firebase.storage) {
+                    updateStepStatus('storage-status', 'complete', '✅ Available');
+                } else {
+                    updateStepStatus('storage-status', 'error', '❌ Not available');
+                }
+                
+                // Check auth state
+                auth.onAuthStateChanged(function(user) {
+                    if (user) {
+                        updateStepStatus('auth-flow-status', 'complete', '✅ User signed in');
+                        document.getElementById('current-auth-status').textContent = 'Signed In';
+                        document.getElementById('user-info').style.display = 'block';
+                        document.getElementById('user-email').textContent = user.email;
+                        document.getElementById('user-id').textContent = user.uid;
+                        
+                        // Check FIRST verification
+                        checkFirstVerificationStatus().then(verified => {
+                            document.getElementById('first-verified').textContent = verified ? 'Yes' : 'No';
+                        });
+                    } else {
+                        updateStepStatus('auth-flow-status', 'pending', '⏳ No user signed in');
+                        document.getElementById('current-auth-status').textContent = 'Not Signed In';
+                        document.getElementById('user-info').style.display = 'none';
+                    }
+                });
+                
+            } catch (error) {
+                addResult('❌ Firebase connection test failed: ' + error.message, 'error');
+            }
+        }
+        
+        async function testLogin() {
+            try {
+                addResult('ℹ️ Testing login functionality...', 'info');
+                
+                // Test with a dummy account (this won't actually log in)
+                const email = 'test@example.com';
+                const password = 'testpassword';
+                
+                try {
+                    await auth.signInWithEmailAndPassword(email, password);
+                    addResult('✅ Login function works (though credentials are invalid)', 'success');
+                } catch (error) {
+                    if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password') {
+                        addResult('✅ Login function works correctly (expected error for invalid credentials)', 'success');
+                    } else {
+                        addResult('❌ Login function error: ' + error.message, 'error');
+                    }
+                }
+                
+            } catch (error) {
+                addResult('❌ Login test failed: ' + error.message, 'error');
+            }
+        }
+        
+        async function testLogout() {
+            try {
+                addResult('ℹ️ Testing logout functionality...', 'info');
+                
+                if (auth.currentUser) {
+                    await auth.signOut();
+                    addResult('✅ Logout successful', 'success');
+                } else {
+                    addResult('ℹ️ No user to log out', 'info');
+                }
+                
+            } catch (error) {
+                addResult('❌ Logout test failed: ' + error.message, 'error');
+            }
+        }
+        
+        async function testProfileAccess() {
+            try {
+                addResult('ℹ️ Testing profile access...', 'info');
+                
+                if (!auth.currentUser) {
+                    addResult('⚠️ No user signed in - profile access would redirect to login', 'warning');
+                    return;
+                }
+                
+                // Test if profile functions are available
+                if (typeof getUserProfile === 'function') {
+                    addResult('✅ Profile functions available', 'success');
+                    
+                    // Test getting user profile
+                    const profile = await getUserProfile(auth.currentUser.uid);
+                    if (profile) {
+                        addResult('✅ User profile retrieved successfully', 'success');
+                    } else {
+                        addResult('ℹ️ No existing profile found (this is normal for new users)', 'info');
+                    }
+                } else {
+                    addResult('❌ Profile functions not available', 'error');
+                }
+                
+            } catch (error) {
+                addResult('❌ Profile access test failed: ' + error.message, 'error');
+            }
+        }
+        
+        async function testTeamCreation() {
+            try {
+                addResult('ℹ️ Testing team creation...', 'info');
+                
+                if (!auth.currentUser) {
+                    addResult('⚠️ No user signed in - team creation requires authentication', 'warning');
+                    return;
+                }
+                
+                // Test if team functions are available
+                if (typeof db !== 'undefined') {
+                    addResult('✅ Database available for team creation', 'success');
+                    
+                    // Test creating a test team
+                    const testTeam = {
+                        name: 'Test Team',
+                        number: '9999',
+                        location: 'Test Location',
+                        school: 'Test School',
+                        description: 'Test team for verification',
+                        createdBy: auth.currentUser.uid,
+                        createdAt: new Date(),
+                        updatedAt: new Date()
+                    };
+                    
+                    try {
+                        const docRef = await db.collection('teams').add(testTeam);
+                        addResult('✅ Test team created successfully with ID: ' + docRef.id, 'success');
+                        
+                        // Clean up - delete the test team
+                        await docRef.delete();
+                        addResult('✅ Test team cleaned up', 'success');
+                        
+                    } catch (error) {
+                        addResult('❌ Team creation failed: ' + error.message, 'error');
+                    }
+                } else {
+                    addResult('❌ Database not available', 'error');
+                }
+                
+            } catch (error) {
+                addResult('❌ Team creation test failed: ' + error.message, 'error');
+            }
+        }
+        
+        async function testVerification() {
+            try {
+                addResult('ℹ️ Testing FIRST verification...', 'info');
+                
+                if (!auth.currentUser) {
+                    addResult('⚠️ No user signed in - verification requires authentication', 'warning');
+                    return;
+                }
+                
+                // Test if verification functions are available
+                if (typeof db !== 'undefined' && typeof firebase.storage !== 'undefined') {
+                    addResult('✅ Verification services available', 'success');
+                    
+                    // Test verification status check
+                    const userProfile = await getUserProfile(auth.currentUser.uid);
+                    if (userProfile && userProfile.firstVerificationStatus) {
+                        addResult('ℹ️ Current verification status: ' + userProfile.firstVerificationStatus, 'info');
+                    } else {
+                        addResult('ℹ️ No verification status found (user needs to submit verification)', 'info');
+                    }
+                    
+                } else {
+                    addResult('❌ Verification services not available', 'error');
+                }
+                
+            } catch (error) {
+                addResult('❌ Verification test failed: ' + error.message, 'error');
+            }
+        }
+        
+        async function testProtectedFeatures() {
+            try {
+                addResult('ℹ️ Testing protected features access...', 'info');
+                
+                if (!auth.currentUser) {
+                    addResult('⚠️ No user signed in - protected features require authentication', 'warning');
+                    return;
+                }
+                
+                // Test if requireAuth function is available
+                if (typeof requireAuth === 'function') {
+                    addResult('✅ Access control function available', 'success');
+                    
+                    // Test access control
+                    const hasAccess = requireAuth('test-action');
+                    if (hasAccess) {
+                        addResult('✅ User has access to protected features', 'success');
+                    } else {
+                        addResult('⚠️ User does not have access (may need FIRST verification)', 'warning');
+                    }
+                } else {
+                    addResult('❌ Access control function not available', 'error');
+                }
+                
+            } catch (error) {
+                addResult('❌ Protected features test failed: ' + error.message, 'error');
+            }
+        }
+        
+        // Summary function
+        function showSummary() {
+            const successCount = testResults.filter(r => r.type === 'success').length;
+            const errorCount = testResults.filter(r => r.type === 'error').length;
+            const warningCount = testResults.filter(r => r.type === 'warning').length;
+            
+            addResult(`📊 Test Summary: ${successCount} successful, ${errorCount} errors, ${warningCount} warnings`, 'info');
+        }
+    </script>
+</body>
+</html> 

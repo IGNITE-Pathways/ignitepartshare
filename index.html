@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGNITE Part Share</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-robot"></i>
+                <span>IGNITE Part Share</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item auth-required" style="display: none;">
+                    <a href="donate.html" class="nav-link">Donate Parts</a>
+                </li>
+                <li class="nav-item auth-required" style="display: none;">
+                    <a href="request.html" class="nav-link">Request Parts</a>
+                </li>
+                <li class="nav-item auth-required" style="display: none;">
+                    <a href="browse.html" class="nav-link">Browse Parts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="leaderboard.html" class="nav-link">Leaderboard</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="user-menu">
+                <a href="profile.html" class="profile-link">
+                    <i class="fas fa-user"></i>
+                    Profile
+                </a>
+                <button class="logout-btn" onclick="signOut()">Logout</button>
+            </div>
+            <div class="login-btn">
+                <a href="login.html" class="btn btn-primary">Login</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Welcome to IGNITE Part Share</h1>
+                <p class="hero-subtitle">Connecting FIRST teams through part sharing and community support.</p>
+                <div class="hero-buttons" id="hero-buttons">
+                    <a href="login.html" class="btn btn-primary">Get Started</a>
+                    <a href="contact.html" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="sparks-container">
+                    <div class="spark spark-1"></div>
+                    <div class="spark spark-2"></div>
+                    <div class="spark spark-3"></div>
+                    <div class="spark spark-4"></div>
+                    <div class="spark spark-5"></div>
+                    <div class="spark spark-6"></div>
+                    <div class="spark spark-7"></div>
+                    <div class="spark spark-8"></div>
+                    <div class="spark spark-9"></div>
+                    <div class="spark spark-10"></div>
+                    <div class="spark spark-11"></div>
+                    <div class="spark spark-12"></div>
+                    <div class="spark spark-13"></div>
+                    <div class="spark spark-14"></div>
+                    <div class="spark spark-15"></div>
+                    <div class="spark spark-16"></div>
+                    <div class="spark spark-17"></div>
+                    <div class="spark spark-18"></div>
+                    <div class="spark spark-19"></div>
+                    <div class="spark spark-20"></div>
+                    <div class="spark spark-21"></div>
+                    <div class="spark spark-22"></div>
+                    <div class="spark spark-23"></div>
+                    <div class="spark spark-24"></div>
+                    <div class="spark spark-25"></div>
+                    <div class="spark spark-26"></div>
+                    <div class="spark spark-27"></div>
+                    <div class="spark spark-28"></div>
+                    <div class="spark spark-29"></div>
+                    <div class="spark spark-30"></div>
+                    <div class="spark spark-31"></div>
+                    <div class="spark spark-32"></div>
+                    <div class="spark spark-33"></div>
+                    <div class="spark spark-34"></div>
+                    <div class="spark spark-35"></div>
+                    <div class="spark spark-36"></div>
+                    <div class="spark spark-37"></div>
+                    <div class="spark spark-38"></div>
+                    <div class="spark spark-39"></div>
+                    <div class="spark spark-40"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3>Donate Parts</h3>
+                    <p>Share your surplus parts with teams in need and help build a stronger community.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Find Parts</h3>
+                    <p>Browse our extensive database to find the parts your team needs for your next build.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Connect</h3>
+                    <p>Build relationships with other FIRST teams and share knowledge and resources.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" id="cta-content">
+                <h2>Ready to Join the Community?</h2>
+                <p>Log in to access part sharing features, connect with other teams, and start building together.</p>
+                <div class="cta-buttons">
+                    <a href="login.html" class="btn btn-primary">Log In</a>
+                    <a href="login.html#register" class="btn btn-secondary">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>IGNITE Part Share</h3>
+                    <p>Building a stronger FIRST community through part sharing and collaboration.</p>
+                    <p>A project of <a href="https://www.ignitepathways.org/" target="_blank" rel="noopener noreferrer" class="ignite-link">IGNITE Pathways</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                        <li><a href="request.html">Request</a></li>
+                        <li><a href="browse.html">Browse</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="https://www.ignitepathways.org/" target="_blank" rel="noopener noreferrer" title="IGNITE Pathways"><i class="fas fa-globe"></i></a>
+                        <a href="#" onclick="openSocialMedia('Twitter')"><i class="fab fa-twitter"></i></a>
+                        <a href="#" onclick="openSocialMedia('Facebook')"><i class="fab fa-facebook"></i></a>
+                        <a href="#" onclick="openSocialMedia('Instagram')"><i class="fab fa-instagram"></i></a>
+                        <a href="#" onclick="openDiscord()"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 IGNITE Part Share. All rights reserved. | <a href="terms.html">Terms</a> | <a href="privacy.html">Privacy</a> | <a href="disclaimer.html">Disclaimer</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-storage-compat.js"></script>
+    
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+    
+    <!-- Auth Script -->
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Update homepage for logged-in users
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in and update UI accordingly
+            auth.onAuthStateChanged(function(user) {
+                if (user) {
+                    // User is logged in - update hero section
+                    const heroTitle = document.querySelector('.hero-title');
+                    const heroSubtitle = document.querySelector('.hero-subtitle');
+                    const heroButtons = document.getElementById('hero-buttons');
+                    
+                    if (heroTitle) {
+                        heroTitle.textContent = `Welcome back, ${user.displayName || user.email}!`;
+                    }
+                    
+                    if (heroSubtitle) {
+                        heroSubtitle.textContent = 'Ready to share parts or find what you need?';
+                    }
+                    
+                    if (heroButtons) {
+                        heroButtons.innerHTML = `
+                            <a href="donate.html" class="btn btn-primary">Donate Parts</a>
+                            <a href="browse.html" class="btn btn-secondary">Browse Parts</a>
+                        `;
+                    }
+                    
+                    // Update CTA section for logged-in users
+                    const ctaContent = document.getElementById('cta-content');
+                    if (ctaContent) {
+                        ctaContent.innerHTML = `
+                            <h2>Ready to Start Sharing?</h2>
+                            <p>Access all part sharing features, connect with other teams, and contribute to the community.</p>
+                            <div class="cta-buttons">
+                                <a href="donate.html" class="btn btn-primary">Donate Parts</a>
+                                <a href="request.html" class="btn btn-secondary">Request Parts</a>
+                            </div>
+                        `;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html> 
